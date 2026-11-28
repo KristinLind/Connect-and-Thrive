@@ -5,6 +5,7 @@ import { GroupMembershipButton } from "@/components/groups/group-membership-butt
 import { requireApprovedAccess } from "@/lib/auth/access";
 import { prisma } from "@/lib/prisma";
 import styles from "./page.module.css";
+import homeStyles from "../page.module.css";
 
 export const instant = false;
 
@@ -343,6 +344,16 @@ export default async function MyGroupsPage() {
           )}
         </section>
       </main>
+      <footer className={homeStyles.footer}>
+        <h3>Connect &amp; Thrive</h3>
+        <p>
+          Building friendships. Creating connections.
+          Strengthening communities.
+        </p>
+        <p className={homeStyles.copyright}>
+          &copy; 2026 Connect &amp; Thrive. Senior Project.
+        </p>
+      </footer>
     </div>
   );
 }
