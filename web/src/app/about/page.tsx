@@ -87,6 +87,14 @@ export default function AboutPage() {
               </p>
 
               <p>
+                Then one day, she received an invitation to become
+                part of a social group that brought young adults together
+                through a variety of shared activities. That simple
+                invitation opened the door to meaningful friendships,
+                new experiences, and a renewed sense of belonging.
+              </p>
+              
+              <p>
                 She found a welcoming group of young adults
                 who shared her faith, values, and interests.
                 Through hiking, cooking, traveling, games,
