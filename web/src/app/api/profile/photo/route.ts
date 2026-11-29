@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
-
-import { auth } from "@/lib/auth/server";
+import { getRequestSession } from "@/lib/auth/server";
 import { prisma } from "@/lib/prisma";
 import { canAccessProfile } from "@/lib/auth/api-access-policy";
 import { storage, PROFILE_PHOTO_BUCKET } from "@/lib/storage";
 
 export async function POST(request: NextRequest) {
     try {
-        const { data: session } = await auth.getSession();
+        const { data: session } = await getRequestSession();
 
         if (!session?.user) {
             return NextResponse.json(

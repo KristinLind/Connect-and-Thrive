@@ -75,6 +75,10 @@ export async function AuthNavigation() {
                         My Profile
                     </Link>
 
+                    <Link href="/account/settings">
+                        Account Settings
+                    </Link>
+
                     <SignOutButton />
                 </div>
             </details>

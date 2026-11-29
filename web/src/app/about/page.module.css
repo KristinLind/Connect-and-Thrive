@@ -138,19 +138,16 @@
 .storyPhoto {
     position: relative;
     width: 200px;
-    height: 155px;
-    max-width: 100%;
-    margin: 0 auto 25px;
-    border-radius: 14px;
+    height: 280px;
+    margin: 24px auto;
+    border-radius: 16px;
     overflow: hidden;
-
-    box-shadow:
-        0 6px 18px rgba(32, 52, 74, 0.18);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .storyImage {
     object-fit: cover;
-    object-position: center;
+    object-position: center top;
 }
 
 /* Founder Closing Message */
