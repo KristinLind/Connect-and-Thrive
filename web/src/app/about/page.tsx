@@ -55,8 +55,8 @@ export default function AboutPage() {
 
               <div className={styles.storyPhoto}>
                 <Image
-                  src="/images/kristin-and-tiffany.webp"
-                  alt="Kristin and her daughter Tiffany"
+                  src="/images/profilekristin.webp"
+                  alt="Kristin Lind, founder of Connect & Thrive"
                   fill
                   sizes="(max-width: 768px) 180px, 200px"
                   className={styles.storyImage}
@@ -64,51 +64,49 @@ export default function AboutPage() {
               </div>
 
               <p>
-                Connect &amp; Thrive was inspired by watching
-                someone I love struggle to find connection
-                and belonging during a difficult season of life.
+                Connect &amp; Thrive was inspired by my desire
+                to help young adults find meaningful friendships
+                and experience a genuine sense of belonging.
               </p>
 
               <p>
-                My adult daughter was once an active college
-                student with big dreams and a promising future.
-                When COVID-19 disrupted her plans, she faced
-                unexpected uncertainty and isolation. As many
-                friends married and began new chapters, she
-                struggled to find her own path.
+                Watching young single adults within my own family
+                navigate the challenges of building meaningful
+                social connections has given me a deeper
+                appreciation for the struggles this generation
+                faces. The isolation of the COVID-19 pandemic
+                disrupted important years of social development.
+                As friends marry, relocate, and begin new chapters
+                in life, finding a welcoming community and
+                developing new friendships can become
+                increasingly difficult.
               </p>
 
               <p>
-                I watched her work hard to rebuild her direction
-                through education and service, but something
-                important was missing: meaningful friendships
-                and a community where she felt welcomed
-                and included.
+                I have also witnessed the joy and confidence
+                that meaningful friendships can bring. Through
+                hiking, cooking, traveling, games, service,
+                and other shared experiences, young adults can
+                connect naturally with others who share their
+                faith, values, and interests.
               </p>
 
               <p>
-                Then one day, she received an invitation to become
-                part of a social group that brought young adults together
-                through a variety of shared activities. That simple
-                invitation opened the door to meaningful friendships,
-                new experiences, and a renewed sense of belonging.
-              </p>
-              
-              <p>
-                She found a welcoming group of young adults
-                who shared her faith, values, and interests.
-                Through hiking, cooking, traveling, games,
-                and other activities, she developed genuine
-                friendships and rediscovered the joy of
-                connecting with others.
+                Traditional dating apps and blind dates can
+                feel intimidating, especially for those who
+                are introverted or have concerns about personal
+                safety. Building a circle of friends can make
+                social experiences more comfortable and allow
+                relationships to develop naturally, without
+                the pressure of dating.
               </p>
 
               <p>
-                Watching her happiness return inspired me to
-                create Connect &amp; Thrive. I believe many
-                young adults long for friendship but find it
-                difficult to walk into a large gathering alone.
-                Sometimes all they need is a welcoming invitation.
+                My vision for Connect &amp; Thrive is to create
+                a welcoming community while providing a resource
+                for young single adults, single adult wards,
+                and social groups to organize activities and
+                bring people together.
               </p>
 
               <p>
@@ -119,13 +117,11 @@ export default function AboutPage() {
                 friendship comes first.
               </p>
 
-              <p className={styles.storyClosing}>
-                Because sometimes, one simple invitation
-                can change everything.
-              </p>
-
-              <p className={styles.storySignature}>
-                — Kristin, Founder of Connect &amp; Thrive
+              <p>
+                <strong>
+                  Sometimes all someone needs is a welcoming
+                  invitation.
+                </strong>
               </p>
             </article>
 

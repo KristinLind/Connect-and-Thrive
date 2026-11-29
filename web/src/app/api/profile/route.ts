@@ -1,4 +1,4 @@
-import { auth } from "@/lib/auth/server";
+import { getRequestSession } from "@/lib/auth/server";
 import { prisma } from "@/lib/prisma";
 import { canAccessProfile } from "@/lib/auth/api-access-policy";
 
@@ -12,7 +12,7 @@ const allowedInterests = [
 ];
 
 async function getProfileUser() {
-    const { data: session } = await auth.getSession();
+    const { data: session } = await getRequestSession();
 
     if (!session?.user) {
         return { error: "Sign in required.", status: 401 };
