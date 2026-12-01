@@ -7,7 +7,7 @@
 .main {
     max-width: 1250px;
     margin: 0 auto;
-    padding: 80px 6% 100px;
+    padding: 50px 6% 60px;
 }
 
 .heading {
@@ -46,11 +46,11 @@
 .card {
     background: var(--white);
     border-radius: 18px;
-    padding: 25px;
+    padding: 20px;
     box-shadow: 0 5px 20px rgba(32, 52, 74, 0.09);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     overflow-wrap: anywhere;
 }
 
@@ -58,22 +58,28 @@
     color: var(--teal);
     font-size: 1.4rem;
     font-family: var(--font-heading);
+    margin: 0;
 }
 
 .card p {
     color: #526171;
-    line-height: 1.7;
+    line-height: 1.5;
+    margin: 0;
 }
 
 .details {
     font-size: 0.95rem;
-    margin-top: 8px;
+    margin-top: 4px;
+}
+
+.details p {
+    margin: 0 0 6px;
 }
 
 .emptyState {
     max-width: 650px;
     margin: 0 auto;
-    padding: 50px 25px;
+    padding: 25px 20px;
     text-align: center;
     background: var(--white);
     border-radius: 18px;
@@ -87,8 +93,8 @@
 
 .emptyState p {
     color: #526171;
-    line-height: 1.7;
-    margin-bottom: 25px;
+    line-height: 1.5;
+    margin: 8px 0 18px;
 }
 
 .button {
@@ -115,11 +121,11 @@
 
 @media (max-width: 700px) {
     .main {
-        padding: 50px 5% 70px;
+        padding: 30px 5% 40px;
     }
 
     .heading {
-        margin-bottom: 30px;
+        margin-bottom: 25px;
     }
 
     .grid {
@@ -127,6 +133,10 @@
     }
 
     .emptyState {
-        padding: 35px 20px;
+        padding: 20px 15px;
+    }
+
+    .card {
+        padding: 18px;
     }
 }
