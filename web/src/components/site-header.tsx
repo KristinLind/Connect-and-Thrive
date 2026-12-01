@@ -1,7 +1,31 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthNavigation } from "@/components/auth/auth-navigation";
+import { SiteNavigation } from "@/components/site-navigation";
+import { getRequestSession } from "@/lib/auth/server";
+import { prisma } from "@/lib/prisma";
 import styles from "./site-header.module.css";
+
+async function ApprovedNavigation() {
+    const { data: session } = await getRequestSession();
+
+    let showMembers = false;
+
+    if (session?.user) {
+        const access = await prisma.userAccess.findUnique({
+            where: {
+                authUserId: session.user.id,
+            },
+            select: {
+                status: true,
+            },
+        });
+
+        showMembers = access?.status === "APPROVED";
+    }
+
+    return <SiteNavigation showMembers={showMembers} />;
+}
 
 export function SiteHeader() {
     return (
@@ -22,12 +46,9 @@ export function SiteHeader() {
                 </Suspense>
             </div>
 
-            <nav className={styles.nav} aria-label="Main navigation">
-                <Link href="/">Home</Link>
-                <Link href="/activities">Explore Activities</Link>
-                <Link href="/members">Meet Our Members</Link>
-                <Link href="/about">About Us</Link>
-            </nav>
+            <Suspense fallback={null}>
+                <ApprovedNavigation />
+            </Suspense>
         </header>
     );
 }

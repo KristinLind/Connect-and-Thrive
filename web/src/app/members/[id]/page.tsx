@@ -80,9 +80,9 @@ async function MemberDetailContent({ params }: PageProps) {
     return (
         <main
             style={{
-                maxWidth: "1400px",
-                margin: "40px auto",
-                padding: "30px",
+                maxWidth: "1000px",
+                margin: "24px auto",
+                padding: "20px",
             }}
         >
             <Link
@@ -199,17 +199,33 @@ async function MemberDetailContent({ params }: PageProps) {
                     </h2>
                 )}
 
+
                 {story && (
-                    <p
+                    <div
                         style={{
                             color: "#475569",
-                            lineHeight: 1.9,
+                            fontSize: "1rem",
+                            lineHeight: 1.6,
                             marginTop: "16px",
-                            whiteSpace: "pre-wrap",
+                            overflowWrap: "anywhere",
                         }}
                     >
-                        {story}
-                    </p>
+                        {story
+                            .trim()
+                            .split(/\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/)
+                            .filter((paragraph) => paragraph.trim())
+                            .map((paragraph, index) => (
+                                <p
+                                    key={index}
+                                    style={{
+                                        margin: "0 0 12px",
+                                        whiteSpace: "pre-line",
+                                    }}
+                                >
+                                    {paragraph.trim()}
+                                </p>
+                            ))}
+                    </div>
                 )}
 
                 <h3
