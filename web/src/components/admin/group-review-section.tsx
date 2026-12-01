@@ -1,6 +1,7 @@
 import { requireAdminAccess } from "@/lib/auth/access";
 import { prisma } from "@/lib/prisma";
 import { GroupApprovalActions } from "./group-approval-actions";
+import { LocalizedDateTime } from "@/components/shared/localized-date-time";
 
 export async function GroupReviewSection() {
     await requireAdminAccess();
@@ -265,7 +266,10 @@ export async function GroupReviewSection() {
                             }}
                         >
                             Submitted:{" "}
-                            {group.createdAt.toLocaleDateString()}
+                            <LocalizedDateTime
+                                value={group.createdAt.toISOString()}
+                                mode="date"
+                            />
                         </p>
 
                         <GroupApprovalActions

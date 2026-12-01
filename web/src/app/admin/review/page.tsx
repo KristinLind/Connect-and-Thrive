@@ -2,6 +2,7 @@ import { requireAdminAccess } from "@/lib/auth/access";
 import { AccessActions } from "@/components/admin/access-actions";
 import { GroupReviewSection } from "@/components/admin/group-review-section";
 import { prisma } from "@/lib/prisma";
+import { LocalizedDateTime } from "@/components/shared/localized-date-time";
 
 export const instant = false;
 
@@ -292,7 +293,10 @@ export default async function AdminReviewPage() {
                                                 }}
                                             >
                                                 Registered:{" "}
-                                                {account.createdAt.toLocaleDateString()}
+                                               <LocalizedDateTime
+                                                    value={account.createdAt.toISOString()}
+                                                    mode="date"
+                                                />
                                             </p>
 
                                             <span

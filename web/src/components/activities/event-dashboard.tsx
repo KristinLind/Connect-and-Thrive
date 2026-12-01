@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FavoriteButton } from "@/components/activities/favorite-button";
+import { LocalizedDateTime } from "@/components/shared/localized-date-time";
 import styles from "./event-dashboard.module.css";
 import Link from "next/link";
 
@@ -269,9 +270,7 @@ export function EventDashboard({
                                 </p>
 
                                 <p className={styles.eventMeta}>
-                                    {new Date(
-                                        activity.date
-                                    ).toLocaleString()}
+                                    <LocalizedDateTime value={activity.date} />
                                 </p>
 
                                 <div className={styles.capacitySection}>
