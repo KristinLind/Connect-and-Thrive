@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatDate } from "../src/lib/dates/format-date.ts";
+import { formatDate, formatEventDate, } from "../src/lib/dates/format-date.ts";
 
 const winterDate = "2026-12-06T01:45:00.000Z";
 const summerDate = "2026-07-06T01:45:00.000Z";
@@ -131,4 +131,142 @@ test("formatting does not modify the original timestamp", () => {
 
     assert.equal(originalDate.getTime(), originalTimestamp);
     assert.equal(originalDate.toISOString(), winterDate);
+});
+
+test("displays one time when event and member time zones match", () => {
+    const result = formatEventDate(
+        winterDate,
+        "America/Denver",
+        "America/Denver",
+        "en-US"
+    );
+
+    assert.match(result.eventTime, /Dec 5, 2026/);
+    assert.match(result.eventTime, /6:45\s*PM/);
+    assert.equal(result.eventTime, result.localTime);
+    assert.equal(result.showLocalTime, false);
+});
+
+test("displays event and member times across different time zones", () => {
+    const result = formatEventDate(
+        winterDate,
+        "America/Denver",
+        "Europe/Paris",
+        "en-US"
+    );
+
+    assert.match(result.eventTime, /Dec 5, 2026/);
+    assert.match(result.eventTime, /6:45\s*PM/);
+    assert.match(result.localTime, /Dec 6, 2026/);
+    assert.match(result.localTime, /2:45\s*AM/);
+    assert.equal(result.showLocalTime, true);
+});
+
+test("handles daylight saving time for international events", () => {
+    const result = formatEventDate(
+        summerDate,
+        "America/Denver",
+        "Europe/Paris",
+        "en-US"
+    );
+
+    assert.match(result.eventTime, /7:45\s*PM/);
+    assert.match(result.eventTime, /MDT/);
+    assert.match(result.localTime, /3:45\s*AM/);
+    assert.equal(result.showLocalTime, true);
+});
+
+test("preserves member local time for legacy events", () => {
+    for (const timeZone of [null, undefined]) {
+        const result = formatEventDate(
+            winterDate,
+            timeZone,
+            "America/Denver",
+            "en-US"
+        );
+
+        assert.equal(result.eventTime, null);
+        assert.match(result.localTime, /6:45\s*PM/);
+        assert.equal(result.showLocalTime, true);
+    }
+});
+
+test("falls back safely when the event time zone is invalid", () => {
+    const result = formatEventDate(
+        winterDate,
+        "Invalid/Timezone",
+        "America/Denver",
+        "en-US"
+    );
+
+    assert.equal(result.eventTime, null);
+    assert.match(result.localTime, /6:45\s*PM/);
+    assert.equal(result.showLocalTime, true);
+});
+
+test("handles invalid event timestamps gracefully", () => {
+    const result = formatEventDate(
+        "invalid-date",
+        "America/Denver",
+        "Europe/Paris",
+        "en-US"
+    );
+
+    assert.equal(result.eventTime, null);
+    assert.equal(result.localTime, "Date unavailable");
+});
+
+test("preserves the original event timestamp", () => {
+    const originalDate = new Date(winterDate);
+    const originalTimestamp = originalDate.getTime();
+
+    formatEventDate(
+        originalDate,
+        "America/Denver",
+        "Africa/Lome",
+        "en-US"
+    );
+
+    assert.equal(originalDate.getTime(), originalTimestamp);
+    assert.equal(originalDate.toISOString(), winterDate);
+});
+
+test("respects international regional formatting", () => {
+    const result = formatEventDate(
+        winterDate,
+        "America/Denver",
+        "Europe/Paris",
+        "fr-FR"
+    );
+
+    assert.match(result.eventTime, /5 déc\. 2026/);
+    assert.match(result.eventTime, /18:45/);
+    assert.match(result.localTime, /6 déc\. 2026/);
+    assert.match(result.localTime, /02:45/);
+    assert.equal(result.showLocalTime, true);
+});
+
+test("suppresses duplicate formatted times", () => {
+    const result = formatEventDate(
+        winterDate,
+        "Europe/Paris",
+        "Europe/Berlin",
+        "en-US"
+    );
+
+    assert.equal(result.eventTime, result.localTime);
+    assert.equal(result.showLocalTime, false);
+});
+
+test("preserves event time when the member time zone is invalid", () => {
+    const result = formatEventDate(
+        winterDate,
+        "America/Denver",
+        "Invalid/Timezone",
+        "en-US"
+    );
+
+    assert.match(result.eventTime, /6:45\s*PM/);
+    assert.equal(result.localTime, "Date unavailable");
+    assert.equal(result.showLocalTime, false);
 });
