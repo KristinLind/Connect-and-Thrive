@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireApprovedAccess } from "@/lib/auth/access";
 import { prisma } from "@/lib/prisma";
 import { FavoriteButton } from "@/components/activities/favorite-button";
+import { LocalizedDateTime } from "@/components/shared/localized-date-time";
 import styles from "./page.module.css";
 import homeStyles from "../page.module.css";
 
@@ -72,8 +73,10 @@ export default async function SavedActivitiesPage() {
                   </p>
 
                   <p>
-                    <strong>Date:</strong>{" "}
-                    {favorite.activity.date.toLocaleDateString("en-US")}
+                    <strong>Date and Time:</strong>{" "}
+                    <LocalizedDateTime
+                      value={favorite.activity.date.toISOString()}
+                    />
                   </p>
                 </div>
 

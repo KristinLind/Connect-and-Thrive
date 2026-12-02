@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { LocalizedDateTime } from "@/components/shared/localized-date-time";
 
 type Message = {
     id: string;
@@ -216,9 +217,7 @@ export default function ConversationChat({
                                             textAlign: "right",
                                         }}
                                     >
-                                        {new Date(
-                                            message.createdAt
-                                        ).toLocaleString()}
+                                        <LocalizedDateTime value={message.createdAt} />
                                     </div>
                                 </div>
                             </div>
