@@ -256,6 +256,15 @@
   outline-offset: 3px;
 }
 
+.related-card {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.related-card:hover {
+  background: #b4c1d3 !important;
+  color: var(--teal) !important;
+}
+
 @media (max-width: 640px) {
   .createEventSection {
     margin: 40px auto;
@@ -274,4 +283,45 @@
     width: 100%;
     box-sizing: border-box;
   }
+}
+
+.newActivityBanner {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  padding: 16px 20px;
+  background: #e6f3f2;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.newLabel {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.newActivityPreview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.newActivityImage {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.newActivityPreview:hover {
+  color: var(--teal);
 }
