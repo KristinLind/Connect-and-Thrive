@@ -52,7 +52,8 @@ export default function Home() {
             src="/images/dancing on beach.webp"
             alt="Friends enjoying time together at the beach"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className={styles.heroImage}
           />
