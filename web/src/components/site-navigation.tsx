@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import styles from "./site-header.module.css";
 
 type SiteNavigationProps = {
@@ -15,6 +15,7 @@ export function SiteNavigation({
     const [isOpen, setIsOpen] = useState(false);
     const pathname = usePathname();
     const toggleRef = useRef<HTMLButtonElement>(null);
+    const navRef = useRef<HTMLElement>(null);
 
     const links = [
         { href: "/", label: "Home" },
@@ -25,12 +26,35 @@ export function SiteNavigation({
         { href: "/about", label: "About Us" },
     ];
 
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const handleClickOutside = (event: MouseEvent) => {
+            const target = event.target as Node;
+            if (
+                toggleRef.current &&
+                !toggleRef.current.contains(target) &&
+                navRef.current &&
+                !navRef.current.contains(target)
+            ) {
+                setIsOpen(false);
+                document.body.classList.remove("menu-open");
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [isOpen]);
+
     return (
         <div
             className={styles.navigationContainer}
             onKeyDown={(event) => {
                 if (event.key === "Escape" && isOpen) {
                     setIsOpen(false);
+                    document.body.classList.remove("menu-open");
                     toggleRef.current?.focus();
                 }
             }}
@@ -46,7 +70,11 @@ export function SiteNavigation({
                 }
                 aria-expanded={isOpen}
                 aria-controls="main-navigation"
-                onClick={() => setIsOpen((previous) => !previous)}
+                onClick={() => {
+                    const next = !isOpen;
+                    setIsOpen(next);
+                    document.body.classList.toggle("menu-open", next);
+                }}
             >
                 <svg
                     width="26"
@@ -74,10 +102,10 @@ export function SiteNavigation({
             </button>
 
             <nav
+                ref={navRef}
                 id="main-navigation"
                 aria-label="Main navigation"
-                className={`${styles.nav} ${isOpen ? styles.navOpen : ""
-                    }`}
+                className={`${styles.nav} ${isOpen ? styles.navOpen : ""}`}
             >
                 {links.map((link) => (
                     <Link
@@ -88,7 +116,10 @@ export function SiteNavigation({
                                 ? "page"
                                 : undefined
                         }
-                        onClick={() => setIsOpen(false)}
+                        onClick={() => {
+                            setIsOpen(false);
+                            document.body.classList.remove("menu-open");
+                        }}
                     >
                         {link.label}
                     </Link>

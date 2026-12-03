@@ -3,6 +3,8 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import { getCurrentAccess } from "@/lib/auth/access";
 import UpcomingEventsBanner from "@/components/UpcomingEventsBanner";
+import { NewActivityBanner } from "@/components/NewActivityBanner";
+import { prisma } from "@/lib/prisma";
 
 export const instant = false;
 
@@ -51,6 +53,21 @@ export default async function ExploreActivities() {
   const isApprovedMember =
     current?.access?.status === "APPROVED";
 
+  // Fetch the most recently created activity
+  const newestActivity = await prisma.activity.findFirst({
+    orderBy: { createdAt: "desc" },
+    select: {
+      title: true,
+      image: true,
+      id: true,
+      createdAt: true,
+    },
+  });
+
+  // Only show the banner if the activity is less than 24 hours old
+  const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const showNewBanner = newestActivity && newestActivity.createdAt > twentyFourHoursAgo;
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -62,6 +79,30 @@ export default async function ExploreActivities() {
             who enjoy the same things.
           </p>
         </div>
+
+     {showNewBanner && newestActivity && (
+  <div>
+     <p style={{ 
+      textAlign: "center", 
+      color: "var(--teal)", 
+      fontSize: "0.9rem", 
+      marginTop: "8px",
+      fontWeight: 500 
+    }}>
+      Based on your interests
+    </p>
+    
+    <NewActivityBanner
+      activity={{
+        title: newestActivity.title,
+        image: newestActivity.image || "/images/stargazing.webp",
+        href: "/activities/stargazing",
+        addedAt: newestActivity.createdAt.toISOString(),
+      }}
+    />
+   
+  </div>
+)}
 
         <div className={styles.grid}>
           {categories.map((category) => (
@@ -141,15 +182,14 @@ export default async function ExploreActivities() {
               </div>
             </article>
           </div>
-
         </section>
+
         {isApprovedMember && (
           <UpcomingEventsBanner />
         )}
       </main>
 
       <footer className={styles.footer}>
-
         <h3>Connect & Thrive</h3>
         <p>
           Building friendships. Creating connections. Strengthening

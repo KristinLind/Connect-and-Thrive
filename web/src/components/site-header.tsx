@@ -33,7 +33,7 @@ export function SiteHeader() {
             <div className={styles.topRow}>
                 <div className={styles.brand}>
                     <Link href="/" className={styles.logo}>
-                        Connect <span>&amp;</span> Thrive
+                        Connect <span>&</span> Thrive
                     </Link>
 
                     <p className={styles.tagline}>
@@ -41,14 +41,16 @@ export function SiteHeader() {
                     </p>
                 </div>
 
-                <Suspense fallback={null}>
-                    <AuthNavigation />
-                </Suspense>
-            </div>
+                <div className={styles.rightSide}>
+                    <Suspense fallback={null}>
+                        <AuthNavigation />
+                    </Suspense>
 
-            <Suspense fallback={null}>
-                <ApprovedNavigation />
-            </Suspense>
+                    <Suspense fallback={null}>
+                        <ApprovedNavigation />
+                    </Suspense>
+                </div>
+            </div>
         </header>
     );
 }
