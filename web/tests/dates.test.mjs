@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { formatDate, formatEventDate, } from "../src/lib/dates/format-date.ts";
+import { convertEventDateToUtc } from "../src/lib/dates/convert-event-date.ts";
 
 const winterDate = "2026-12-06T01:45:00.000Z";
 const summerDate = "2026-07-06T01:45:00.000Z";
@@ -269,4 +270,144 @@ test("preserves event time when the member time zone is invalid", () => {
     assert.match(result.eventTime, /6:45\s*PM/);
     assert.equal(result.localTime, "Date unavailable");
     assert.equal(result.showLocalTime, false);
+});
+
+test("converts Utah winter event time to UTC", () => {
+    assert.deepEqual(
+        convertEventDateToUtc("2026-12-05T18:00", "America/Denver"),
+        {
+            success: true,
+            date: "2026-12-06T01:00:00.000Z",
+        }
+    );
+});
+
+test("converts Utah summer event time to UTC", () => {
+    assert.deepEqual(
+        convertEventDateToUtc("2026-07-05T18:00", "America/Denver"),
+        {
+            success: true,
+            date: "2026-07-06T00:00:00.000Z",
+        }
+    );
+});
+
+test("converts France winter event time to UTC", () => {
+    assert.deepEqual(
+        convertEventDateToUtc("2026-12-05T18:00", "Europe/Paris"),
+        {
+            success: true,
+            date: "2026-12-05T17:00:00.000Z",
+        }
+    );
+});
+
+test("converts France summer event time to UTC", () => {
+    assert.deepEqual(
+        convertEventDateToUtc("2026-07-05T18:00", "Europe/Paris"),
+        {
+            success: true,
+            date: "2026-07-05T16:00:00.000Z",
+        }
+    );
+});
+
+test("converts Togo event time to UTC", () => {
+    assert.deepEqual(
+        convertEventDateToUtc("2026-12-05T18:00", "Africa/Lome"),
+        {
+            success: true,
+            date: "2026-12-05T18:00:00.000Z",
+        }
+    );
+});
+
+test("supports half-hour timezone offsets in India", () => {
+    assert.deepEqual(
+        convertEventDateToUtc("2026-12-05T18:00", "Asia/Kolkata"),
+        {
+            success: true,
+            date: "2026-12-05T12:30:00.000Z",
+        }
+    );
+});
+
+test("supports quarter-hour timezone offsets in Nepal", () => {
+    assert.deepEqual(
+        convertEventDateToUtc("2026-12-05T18:00", "Asia/Kathmandu"),
+        {
+            success: true,
+            date: "2026-12-05T12:15:00.000Z",
+        }
+    );
+});
+
+test("rejects nonexistent daylight saving time", () => {
+    const result = convertEventDateToUtc(
+        "2026-03-08T02:30",
+        "America/Denver"
+    );
+
+    assert.equal(result.success, false);
+    assert.match(result.error, /ambiguous or unavailable/);
+});
+
+test("rejects ambiguous daylight saving time", () => {
+    const result = convertEventDateToUtc(
+        "2026-11-01T01:30",
+        "America/Denver"
+    );
+
+    assert.equal(result.success, false);
+    assert.match(result.error, /ambiguous or unavailable/);
+});
+
+test("rejects an invalid timezone", () => {
+    const result = convertEventDateToUtc(
+        "2026-12-05T18:00",
+        "Invalid/Timezone"
+    );
+
+    assert.equal(result.success, false);
+    assert.match(result.error, /valid timezone/);
+});
+
+test("rejects an invalid calendar date", () => {
+    const result = convertEventDateToUtc(
+        "2026-02-30T18:00",
+        "America/Denver"
+    );
+
+    assert.equal(result.success, false);
+    assert.match(result.error, /valid event date and time/);
+});
+
+test("rejects missing date and time", () => {
+    const result = convertEventDateToUtc("", "America/Denver");
+
+    assert.equal(result.success, false);
+});
+
+test("rejects missing timezone", () => {
+    const result = convertEventDateToUtc("2026-12-05T18:00", "");
+
+    assert.equal(result.success, false);
+});
+
+test("rejects a timestamp that already contains a UTC offset", () => {
+    const result = convertEventDateToUtc(
+        "2026-12-05T18:00Z",
+        "America/Denver"
+    );
+
+    assert.equal(result.success, false);
+});
+
+test("rejects a numeric offset instead of a named timezone", () => {
+    const result = convertEventDateToUtc(
+        "2026-12-05T18:00",
+        "+05:30"
+    );
+
+    assert.equal(result.success, false);
 });
