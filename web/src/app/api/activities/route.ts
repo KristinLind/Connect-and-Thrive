@@ -2,6 +2,18 @@
 import { getApprovedApiAccess } from "@/lib/auth/api-access";
 import { prisma } from "@/lib/prisma";
 
+function isValidTimeZone(timeZone: string): boolean {
+    try {
+        new Intl.DateTimeFormat("en-US", {
+            timeZone,
+        }).format();
+
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 export async function GET() {
     const { response } = await getApprovedApiAccess();
     if (response) return response;
@@ -19,6 +31,7 @@ export async function GET() {
             description: true,
             location: true,
             date: true,
+            timeZone: true,
             image: true,
             capacity: true,
             _count: {
@@ -89,6 +102,26 @@ export async function POST(request: Request) {
         );
     }
 
+    // Validate the optional IANA timezone.
+    let timeZone: string | null = null;
+
+    if (body.timeZone !== undefined && body.timeZone !== null) {
+        if (
+            typeof body.timeZone !== "string" ||
+            !body.timeZone.trim() ||
+            !isValidTimeZone(body.timeZone.trim())
+        ) {
+            return Response.json(
+                {
+                    error: "Provide a valid IANA time zone, such as Africa/Lome or America/Denver.",
+                },
+                { status: 400 }
+            );
+        }
+
+        timeZone = body.timeZone.trim();
+    }
+
     // Prevent members from creating events in the past.
     const eventDate = new Date(body.date);
 
@@ -127,6 +160,7 @@ export async function POST(request: Request) {
             description: body.description.trim(),
             location: body.location.trim(),
             date: eventDate,
+            timeZone,
             image:
                 typeof body.image === "string"
                     ? body.image.trim() || null
