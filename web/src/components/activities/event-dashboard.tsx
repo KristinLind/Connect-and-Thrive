@@ -126,13 +126,6 @@ export function EventDashboard({
                     : Number(capacityValue),
         };
 
-        if (process.env.NEXT_PUBLIC_EVENT_CREATION_ENABLED !== "true") {
-            console.log("Mock event payload:", payload);
-            setError("Timezone test successful. No event was saved.");
-            setPending(false);
-            return;
-        }
-
         try {
             const response = await fetch("/api/activities", {
                 method: "POST",

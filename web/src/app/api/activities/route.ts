@@ -3,6 +3,10 @@ import { getApprovedApiAccess } from "@/lib/auth/api-access";
 import { prisma } from "@/lib/prisma";
 
 function isValidTimeZone(timeZone: string): boolean {
+    if (/^[+-]/.test(timeZone)) {
+        return false;
+    }
+
     try {
         new Intl.DateTimeFormat("en-US", {
             timeZone,

@@ -59,6 +59,7 @@ export function TimeZoneSelect({
         ? Array.from(
             new Set([
                 "UTC",
+                "Africa/Lome",
                 getLocalTimeZone(),
                 ...(value ? [value] : []),
                 ...supportedTimeZones,
