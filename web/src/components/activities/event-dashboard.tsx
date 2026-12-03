@@ -540,6 +540,7 @@ export function EventDashboard({
 
                             <button
                                 type="button"
+                                className={styles.localTimeZoneButton}
                                 onClick={() => setEventTimeZone(getLocalTimeZone())}
                             >
                                 Use my local time zone

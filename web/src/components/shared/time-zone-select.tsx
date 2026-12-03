@@ -36,13 +36,32 @@ export function TimeZoneSelect({
         getServerSnapshot
     );
 
+    const supportedTimeZones = isClient
+    ? typeof Intl.supportedValuesOf === "function"
+        ? Intl.supportedValuesOf("timeZone")
+        : [
+            "America/Denver",
+            "America/Los_Angeles",
+            "America/Chicago",
+            "America/New_York",
+            "Europe/London",
+            "Europe/Paris",
+            "Europe/Berlin",
+            "Africa/Lome",
+            "Asia/Kolkata",
+            "Asia/Kathmandu",
+            "Asia/Tokyo",
+            "Australia/Sydney",
+        ]
+    : [];
+
     const timeZones = isClient
         ? Array.from(
             new Set([
                 "UTC",
                 getLocalTimeZone(),
                 ...(value ? [value] : []),
-                ...Intl.supportedValuesOf("timeZone"),
+                ...supportedTimeZones,
             ])
         ).sort()
         : [];

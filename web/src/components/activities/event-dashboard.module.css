@@ -97,6 +97,32 @@
     margin: 0;
 }
 
+.localTimeZoneButton {
+    align-self: flex-start;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid #126a73;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #126a73;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.localTimeZoneButton:hover {
+    background: #126a73;
+    color: #ffffff;
+}
+
+.localTimeZoneButton:focus-visible {
+    outline: 2px solid #16818a;
+    outline-offset: 2px;
+}
+
 .createButton {
     padding: 14px 20px;
     border: none;
