@@ -13,6 +13,7 @@ model Activity {
   description String
   location    String
   date        DateTime
+  timeZone    String?
   image       String?
   capacity    Int?
   createdAt   DateTime @default(now())

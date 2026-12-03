@@ -57,3 +57,57 @@ export function getLocalTimeZone(): string {
     return Intl.DateTimeFormat()
         .resolvedOptions().timeZone;
 }
+
+export type EventDateDisplay = {
+    eventTime: string | null;
+    localTime: string;
+    showLocalTime: boolean;
+};
+
+/**
+ * Formats an event in its original time zone and the
+ * member's local time zone without changing its timestamp.
+ *
+ * Existing events without a known time zone continue
+ * to display the member's local time.
+ */
+export function formatEventDate(
+    value: string | Date,
+    eventTimeZone: string | null | undefined,
+    localTimeZone: string,
+    locale?: string | string[]
+): EventDateDisplay {
+    const localTime = formatDate(value, {
+        locale,
+        timeZone: localTimeZone,
+    });
+
+    if (!eventTimeZone) {
+        return {
+            eventTime: null,
+            localTime,
+            showLocalTime: true,
+        };
+    }
+
+    const eventTime = formatDate(value, {
+        locale,
+        timeZone: eventTimeZone,
+    });
+
+    if (eventTime === "Date unavailable") {
+        return {
+            eventTime: null,
+            localTime,
+            showLocalTime: true,
+        };
+    }
+
+    return {
+        eventTime,
+        localTime,
+        showLocalTime:
+            localTime !== "Date unavailable" &&
+            eventTime !== localTime,
+    };
+}

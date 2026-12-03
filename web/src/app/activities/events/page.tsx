@@ -20,6 +20,7 @@ export default async function EventsPage() {
             description: true,
             location: true,
             date: true,
+            timeZone: true,
             capacity: true,
             createdById: true,
             favorites: {
