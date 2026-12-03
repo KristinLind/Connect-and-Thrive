@@ -109,45 +109,45 @@ export default async function ActivityDetail({
             You Might Also Like
           </h3>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
-            <Link 
-              href="/activities/outdoor-adventures" 
+            <Link
+              href="/activities/outdoor-adventures"
               className={styles["related-card"]}
-              style={{ 
-                display: "block", 
-                padding: "16px", 
-                background: "var(--cream)", 
-                borderRadius: "12px", 
-                color: "var(--navy)", 
+              style={{
+                display: "block",
+                padding: "16px",
+                background: "var(--cream)",
+                borderRadius: "12px",
+                color: "var(--navy)",
                 fontWeight: 600,
                 textDecoration: "none"
               }}
             >
               Outdoor Adventures
             </Link>
-            <Link 
-              href="/activities/sports-recreation" 
+            <Link
+              href="/activities/sports-recreation"
               className={styles["related-card"]}
-              style={{ 
-                display: "block", 
-                padding: "16px", 
-                background: "var(--cream)", 
-                borderRadius: "12px", 
-                color: "var(--navy)", 
+              style={{
+                display: "block",
+                padding: "16px",
+                background: "var(--cream)",
+                borderRadius: "12px",
+                color: "var(--navy)",
                 fontWeight: 600,
                 textDecoration: "none"
               }}
             >
               Sports & Recreation
             </Link>
-            <Link 
-              href="/activities/cooking-together" 
+            <Link
+              href="/activities/cooking-together"
               className={styles["related-card"]}
-              style={{ 
-                display: "block", 
-                padding: "16px", 
-                background: "var(--cream)", 
-                borderRadius: "12px", 
-                color: "var(--navy)", 
+              style={{
+                display: "block",
+                padding: "16px",
+                background: "var(--cream)",
+                borderRadius: "12px",
+                color: "var(--navy)",
                 fontWeight: 600,
                 textDecoration: "none"
               }}
