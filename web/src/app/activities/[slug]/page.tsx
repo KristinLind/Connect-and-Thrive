@@ -39,7 +39,7 @@ const activityImages: Record<string, string> = {
   "football": "/images/football-game.webp",
   "dancing": "/images/dancing on beach.webp",
   "mountain-climbing": "/images/mountain-climbing.webp",
-  "arch-hiking": "/images/Arch hike.webp",
+  "arch-hiking": "/images/arch hike.webp",
   "cross-country-skiing": "/images/cross-country-skiing.webp",
   "service-projects-care-kits": "/images/service-kits.webp",
   "community-cleanup-projects": "/images/community-cleanup.webp",

@@ -45,7 +45,7 @@ const adventures = [
     title: "Stargazing",
     description:
       "Spend an evening under the stars, explore constellations, and enjoy peaceful conversations while making new friends.",
-    image: "/images/star gazing.webp",
+    image: "/images/stargazing.webp",
   },
   {
     title: "Hot Air Ballooning",
