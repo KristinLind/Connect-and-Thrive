@@ -37,6 +37,64 @@
     line-height: 1.7;
 }
 
+/* Group page navigation shortcuts */
+
+.groupNavigation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.primaryActions,
+.secondaryActions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primaryButton {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease;
+}
+
+.primaryButton:hover {
+    background: var(--navy);
+}
+
+.outlineButton {
+    display: inline-block;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease;
+}
+
+.outlineButton:hover {
+    background: #e6f3f2;
+}
+
+.primaryButton:focus-visible,
+.outlineButton:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 4px;
+}
+
+/* Group sections */
+
 .listHeading {
     color: var(--navy);
     margin: 0 0 22px;
@@ -56,15 +114,24 @@
     box-shadow: 0 5px 20px rgba(32, 52, 74, 0.09);
 }
 
+/* Keep anchor destinations below the sticky header */
+
+.adminSection[id],
+.availableSection[id] {
+    scroll-margin-top: 180px;
+}
+
 .adminSection h2 {
     color: var(--teal);
     margin-top: 0;
 }
 
-.adminSection > p {
+.adminSection>p {
     color: #526171;
     line-height: 1.7;
 }
+
+/* Group cards */
 
 .grid {
     display: grid;
@@ -111,6 +178,8 @@
     margin: 0 0 6px;
 }
 
+/* Empty states */
+
 .emptyState {
     max-width: 650px;
     margin: 0 auto;
@@ -132,6 +201,8 @@
     margin: 8px 0 0;
 }
 
+/* Coral action button */
+
 .button {
     display: inline-block;
     background: var(--coral);
@@ -140,6 +211,7 @@
     border-radius: 30px;
     font-weight: 600;
     text-decoration: none;
+    text-align: center;
     border: none;
     cursor: pointer;
     transition: background 0.25s ease;
@@ -154,13 +226,15 @@
     outline-offset: 4px;
 }
 
+/* Mobile layout */
+
 @media (max-width: 700px) {
     .main {
         padding: 30px 5% 40px;
     }
 
     .heading {
-        margin-bottom: 25px;
+        margin-bottom: 30px;
     }
 
     .grid {
@@ -177,5 +251,27 @@
 
     .availableSection {
         margin-top: 24px;
+    }
+
+    .groupNavigation {
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .primaryActions,
+    .secondaryActions {
+        gap: 10px;
+    }
+
+    .primaryButton,
+    .outlineButton,
+    .button {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+
+    .adminSection[id],
+    .availableSection[id] {
+        scroll-margin-top: 100px;
     }
 }

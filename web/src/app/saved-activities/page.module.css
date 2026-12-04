@@ -140,3 +140,73 @@
         padding: 18px;
     }
 }
+
+/* Saved Activities heading navigation */
+
+.headingActions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.primaryButton {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    padding: 13px 26px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease;
+}
+
+.primaryButton:hover {
+    background: var(--navy);
+}
+
+.primaryButton:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 4px;
+}
+
+/* Discover more community activities */
+
+.discoverySection {
+    max-width: 850px;
+    margin: 45px auto 0;
+    padding: 35px 30px;
+    text-align: center;
+    background: var(--white);
+    border-radius: 18px;
+    border-top: 4px solid var(--teal);
+    box-shadow: 0 5px 20px rgba(32, 52, 74, 0.09);
+}
+
+.discoverySection h2 {
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin: 0 0 16px;
+}
+
+.discoverySection p {
+    color: #526171;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 auto 24px;
+}
+
+@media (max-width: 700px) {
+    .headingActions {
+        margin-top: 24px;
+        margin-bottom: 30px;
+    }
+
+    .discoverySection {
+        margin-top: 30px;
+        padding: 25px 18px;
+    }
+}
