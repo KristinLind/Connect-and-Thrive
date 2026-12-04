@@ -1,3 +1,4 @@
+
 import { GroupCreateForm } from "@/components/groups/group-create-form";
 import { GroupManagementActions } from "@/components/groups/group-management-actions";
 import { GroupReviewNotification } from "@/components/groups/group-review-notification";
@@ -59,12 +60,48 @@ export default async function MyGroupsPage() {
             create new opportunities, and build meaningful
             friendships within your community.
           </p>
+
+          <nav
+            className={styles.groupNavigation}
+            aria-label="Group page shortcuts"
+          >
+            <div className={styles.primaryActions}>
+              <a
+                href="#available-groups"
+                className={styles.primaryButton}
+              >
+                Find a Group ↓
+              </a>
+
+              <a
+                href="#create-group"
+                className={styles.button}
+              >
+                + Create a Group
+              </a>
+            </div>
+
+            <div className={styles.secondaryActions}>
+              <a
+                href="#joined-groups"
+                className={styles.outlineButton}
+              >
+                Groups I&apos;ve Joined
+              </a>
+
+              <a
+                href="#created-groups"
+                className={styles.outlineButton}
+              >
+                Groups I&apos;ve Created
+              </a>
+            </div>
+          </nav>
         </section>
 
         <section
           className={styles.adminSection}
           id="create-group"
-          style={{ scrollMarginTop: 160 }}
           aria-labelledby="create-group-heading"
         >
           <h2 id="create-group-heading">
@@ -83,7 +120,6 @@ export default async function MyGroupsPage() {
         <section
           className={styles.availableSection}
           id="created-groups"
-          style={{ scrollMarginTop: 160 }}
           aria-labelledby="created-groups-heading"
         >
           <h2
@@ -96,6 +132,7 @@ export default async function MyGroupsPage() {
           {createdGroups.length === 0 ? (
             <div className={styles.emptyState}>
               <h3>No groups created yet</h3>
+
               <p>
                 Share your interests and start a group
                 using the form above.
@@ -242,6 +279,7 @@ export default async function MyGroupsPage() {
 
         <section
           className={styles.availableSection}
+          id="joined-groups"
           aria-labelledby="joined-groups-heading"
         >
           <h2
@@ -254,6 +292,7 @@ export default async function MyGroupsPage() {
           {joinedGroups.length === 0 ? (
             <div className={styles.emptyState}>
               <h3>No group memberships yet</h3>
+
               <p>
                 Choose a group below to join and it will
                 appear here.
@@ -294,6 +333,7 @@ export default async function MyGroupsPage() {
 
         <section
           className={styles.availableSection}
+          id="available-groups"
           aria-labelledby="available-groups-heading"
         >
           <h2
@@ -306,6 +346,7 @@ export default async function MyGroupsPage() {
           {availableGroups.length === 0 ? (
             <div className={styles.emptyState}>
               <h3>No other groups are available right now</h3>
+
               <p>
                 Check back later for more opportunities
                 to connect.
@@ -344,12 +385,15 @@ export default async function MyGroupsPage() {
           )}
         </section>
       </main>
+
       <footer className={homeStyles.footer}>
         <h3>Connect &amp; Thrive</h3>
+
         <p>
           Building friendships. Creating connections.
           Strengthening communities.
         </p>
+
         <p className={homeStyles.copyright}>
           &copy; 2026 Connect &amp; Thrive. Senior Project.
         </p>

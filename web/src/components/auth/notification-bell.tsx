@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -126,6 +127,12 @@ export default function NotificationBell() {
         totalNotificationCount,
     } = counts;
 
+    const connectionNotificationCount =
+        pendingRequestCount + unreadMessageCount;
+
+    const hasConnectionNotifications =
+        connectionNotificationCount > 0;
+
     const hasNotifications = totalNotificationCount > 0;
 
     const activeLinkStyle = {
@@ -215,31 +222,14 @@ export default function NotificationBell() {
                 <Link
                     href="/connections"
                     style={
-                        pendingRequestCount > 0
+                        hasConnectionNotifications
                             ? activeLinkStyle
                             : undefined
                     }
                 >
-                    Connection Requests
-                    {pendingRequestCount > 0 &&
-                        ` (${pendingRequestCount} new)`}
-                </Link>
-
-                <Link
-                    href="/connections"
-                    style={
-                        unreadMessageCount > 0
-                            ? activeLinkStyle
-                            : undefined
-                    }
-                >
-                    Unread Messages
-                    {unreadMessageCount > 0 &&
-                        ` (${unreadMessageCount} new)`}
-                </Link>
-
-                <Link href="/connections">
                     My Connections
+                    {hasConnectionNotifications &&
+                        ` (${connectionNotificationCount} new)`}
                 </Link>
 
                 <Link href="/saved-activities">

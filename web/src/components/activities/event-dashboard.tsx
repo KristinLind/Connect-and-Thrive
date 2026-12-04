@@ -223,6 +223,12 @@ export function EventDashboard({
     return (
         <main className={styles.page}>
             <header className={styles.pageHeader}>
+                <span className={styles.sectionLabel}>
+                    {registeredOnly
+                        ? "YOUR UPCOMING EXPERIENCES"
+                        : "CONNECT WITH YOUR COMMUNITY"}
+                </span>
+
                 <h1>
                     {registeredOnly
                         ? "My Registered Activities"
@@ -235,46 +241,63 @@ export function EventDashboard({
                         : "Discover upcoming activities, make new friends, and bring your community together."}
                 </p>
 
-                {!registeredOnly && (
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            flexWrap: "wrap",
-                            gap: 14,
-                            marginTop: 24,
-                        }}
-                    >
+                <nav
+                    className={styles.headingNavigation}
+                    aria-label="Activity page shortcuts"
+                >
+                    <div className={styles.primaryActions}>
+                        {registeredOnly ? (
+                            <Link
+                                href="/activities/events"
+                                className={styles.primaryButton}
+                            >
+                                Browse Community Events →
+                            </Link>
+                        ) : (
+                            <>
+                                <Link
+                                    href="#create-event"
+                                    className={styles.primaryButton}
+                                >
+                                    + Create an Event
+                                </Link>
+
+                                <Link
+                                    href="/my-groups#create-group"
+                                    className={styles.coralButton}
+                                >
+                                    + Create a Group
+                                </Link>
+                            </>
+                        )}
+                    </div>
+
+                    <div className={styles.secondaryActions}>
                         <Link
-                            href="#create-event"
-                            className={styles.joinButton}
+                            href="/saved-activities"
+                            className={styles.outlineButton}
                         >
-                            + Create an Event
+                            My Saved Activities
                         </Link>
 
+                        {!registeredOnly && (
+                            <Link
+                                href="/registered-activities"
+                                className={styles.outlineButton}
+                            >
+                                My Registered Activities
+                            </Link>
+                        )}
+
                         <Link
-                            href="/my-groups#create-group"
-                            className={styles.joinButton}
-                            style={{
-                                background: "#ff806b",
-                                color: "#20364d",
-                            }}
+                            href="/my-groups#available-groups"
+                            className={styles.outlineButton}
                         >
-                            + Create a Group
+                            Find a Group
                         </Link>
                     </div>
-                )}
-
-                {registeredOnly && (
-                    <Link
-                        href="/activities/events"
-                        className={styles.joinButton}
-                    >
-                        Browse Community Events →
-                    </Link>
-                )}
+                </nav>
             </header>
-
             <section className={styles.eventsSection}>
                 <h2>
                     {registeredOnly

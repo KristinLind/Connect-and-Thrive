@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { requireApprovedAccess } from "@/lib/auth/access";
 import { prisma } from "@/lib/prisma";
@@ -37,6 +38,15 @@ export default async function SavedActivitiesPage() {
             Keep track of activities you&apos;re interested in and
             return to them whenever you&apos;re ready.
           </p>
+
+          <div className={styles.headingActions}>
+            <Link
+              href="/activities/events"
+              className={styles.primaryButton}
+            >
+              Browse Community Events →
+            </Link>
+          </div>
         </section>
 
         {savedActivities.length === 0 ? (
@@ -44,53 +54,78 @@ export default async function SavedActivitiesPage() {
             <h2>No saved activities yet</h2>
 
             <p>
-              Explore activities and save the ones that
-              interest you!
+              Discover activities that interest you and save
+              your favorites here. Your next meaningful
+              connection could be just around the corner!
             </p>
 
             <Link
               href="/activities/events"
               className={styles.button}
             >
-              Explore Upcoming Activities
+              Explore Upcoming Events
             </Link>
           </section>
         ) : (
-          <section className={styles.grid}>
-            {savedActivities.map((favorite) => (
-              <article
-                key={favorite.id}
-                className={styles.card}
+          <>
+            <section className={styles.grid}>
+              {savedActivities.map((favorite) => (
+                <article
+                  key={favorite.id}
+                  className={styles.card}
+                >
+                  <h2>{favorite.activity.title}</h2>
+
+                  <p>{favorite.activity.description}</p>
+
+                  <div className={styles.details}>
+                    <p>
+                      <strong>Location:</strong>{" "}
+                      {favorite.activity.location}
+                    </p>
+
+                    <p>
+                      <strong>Date and Time:</strong>{" "}
+                      <LocalizedDateTime
+                        value={favorite.activity.date.toISOString()}
+                        eventTimeZone={favorite.activity.timeZone}
+                      />
+                    </p>
+                  </div>
+
+                  <FavoriteButton
+                    activityId={favorite.activity.id}
+                    initialSaved={true}
+                    removeOnly={true}
+                  />
+                </article>
+              ))}
+            </section>
+
+            <section className={styles.discoverySection}>
+              <span className={styles.sectionLabel}>
+                KEEP CONNECTING
+              </span>
+
+              <h2>Looking for more opportunities to connect?</h2>
+
+              <p>
+                Discover new activities, explore your interests,
+                and find more opportunities to build meaningful
+                friendships within your community.
+              </p>
+
+              <Link
+                href="/activities/events"
+                className={styles.button}
               >
-                <h2>{favorite.activity.title}</h2>
-
-                <p>{favorite.activity.description}</p>
-
-                <div className={styles.details}>
-                  <p>
-                    <strong>Location:</strong>{" "}
-                    {favorite.activity.location}
-                  </p>
-
-                  <p>
-                    <strong>Date and Time:</strong>{" "}
-                    <LocalizedDateTime
-                      value={favorite.activity.date.toISOString()}
-                      eventTimeZone={favorite.activity.timeZone}
-                    />
-                  </p>
-                </div>
-
-                <FavoriteButton
-                  activityId={favorite.activity.id}
-                  initialSaved={true}
-                  removeOnly={true}
-                />
-              </article>
-            ))}
-          </section>
+                Explore Upcoming Events →
+              </Link>
+            </section>
+          </>
         )}
       </main>
+
       <footer className={homeStyles.footer}>
         <h3>Connect &amp; Thrive</h3>
         <p>
