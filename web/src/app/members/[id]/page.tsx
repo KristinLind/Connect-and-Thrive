@@ -128,7 +128,7 @@ async function MemberDetailContent({ params }: PageProps) {
                             height: 140,
                             borderRadius: "50%",
                             backgroundColor: "#e6f3f2",
-                            color: "#087b83",
+                            color: "#16666e",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -250,7 +250,7 @@ async function MemberDetailContent({ params }: PageProps) {
                             key={interest}
                             style={{
                                 backgroundColor: "#e6f3f2",
-                                color: "#087b83",
+                                color: "#16666e",
                                 padding: "8px 14px",
                                 borderRadius: "20px",
                             }}

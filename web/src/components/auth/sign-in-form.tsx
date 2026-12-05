@@ -14,20 +14,21 @@ export function SignInForm() {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
 
-    // Fill in the demo email address.
-    // Never expose a demo password through NEXT_PUBLIC_ variables.
-    function useDemoAccount() {
-        const demoEmail = process.env.NEXT_PUBLIC_DEMO_EMAIL ?? "";
+    // Public credentials for the simulated capstone demonstration.
+    const demoEmail = process.env.NEXT_PUBLIC_DEMO_EMAIL ?? "";
+    const demoPassword = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? "";
 
-        if (!demoEmail) {
+    // Automatically populate both demonstration credentials.
+    function useDemoAccount() {
+        if (!demoEmail || !demoPassword) {
             setError("Demo account is not configured yet.");
             return;
         }
 
         setError("");
         setEmail(demoEmail);
-        setPassword("");
-        setShowPassword(false);
+        setPassword(demoPassword);
+        setShowPassword(true);
     }
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -116,10 +117,43 @@ export function SignInForm() {
         >
             {/* Demo Account */}
             <div className="auth-demo">
-                <div>
-                    <h3>Demo Account</h3>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                    <h3>Explore Our Demo</h3>
+
                     <p>
-                        Explore Connect &amp; Thrive as a test member.
+                        Experience Connect &amp; Thrive using our
+                        simulated member community. No registration
+                        is required.
+                    </p>
+
+                    <div
+                        style={{
+                            marginTop: "0.75rem",
+                            fontSize: "0.875rem",
+                            lineHeight: "1.7",
+                            overflowWrap: "anywhere",
+                            color: "#24564f",
+                        }}
+                    >
+                        <div>
+                            <strong>Email:</strong>{" "}
+                            {demoEmail || "Not configured"}
+                        </div>
+
+                        <div>
+                            <strong>Password:</strong>{" "}
+                            {demoPassword || "Not configured"}
+                        </div>
+                    </div>
+
+                    <p
+                        style={{
+                            marginTop: "0.75rem",
+                            fontSize: "0.8rem",
+                        }}
+                    >
+                        This senior capstone project uses fictional
+                        member profiles and simulated activities.
                     </p>
                 </div>
 
@@ -128,6 +162,7 @@ export function SignInForm() {
                     className="auth-demo-button"
                     onClick={useDemoAccount}
                     disabled={pending}
+                    style={{ flexShrink: 0 }}
                 >
                     Use Demo
                 </button>

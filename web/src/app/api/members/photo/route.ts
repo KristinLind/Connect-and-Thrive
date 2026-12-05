@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { storage, PROFILE_PHOTO_BUCKET } from "@/lib/storage";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { connection } from "next/server";
+import sharp from "sharp";
+
+const ALLOWED_IMAGE_SIZES = new Set([64, 96, 192, 224, 512]);
 
 export async function GET(request: Request) {
     // Member photographs require request-time authentication.
@@ -29,6 +32,17 @@ export async function GET(request: Request) {
         // Identify the member whose photograph was requested
         const url = new URL(request.url);
         const memberId = url.searchParams.get("memberId");
+        const sizeParam = url.searchParams.get("size");
+
+        const size = sizeParam === null
+            ? null
+            : Number(sizeParam);
+
+        if (size !== null && !ALLOWED_IMAGE_SIZES.has(size)) {
+            return new Response("Invalid image size.", {
+                status: 400,
+            });
+        }
 
         if (!memberId) {
             return new Response("Member ID required.", { status: 400 });
@@ -75,7 +89,21 @@ export async function GET(request: Request) {
 
         const photoBytes = await result.Body.transformToByteArray();
 
-        return new Response(new Uint8Array(photoBytes), {
+        // Resize requested images while preserving
+        // the original photograph in storage.
+        const outputBytes = size === null
+            ? photoBytes
+            : await sharp(Buffer.from(photoBytes))
+                .resize({
+                    width: size,
+                    height: size,
+                    fit: "inside",
+                    withoutEnlargement: true,
+                })
+                .webp({ quality: 80 })
+                .toBuffer();
+
+        return new Response(new Uint8Array(outputBytes), {
             headers: {
                 "Content-Type": "image/webp",
                 "Cache-Control": "private, no-store",

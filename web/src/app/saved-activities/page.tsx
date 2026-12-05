@@ -44,7 +44,8 @@ export default async function SavedActivitiesPage() {
               href="/activities/events"
               className={styles.primaryButton}
             >
-              Browse Community Events →
+              Browse Community Events
+              <span aria-hidden="true"> →</span>
             </Link>
           </div>
         </section>
@@ -54,9 +55,9 @@ export default async function SavedActivitiesPage() {
             <h2>No saved activities yet</h2>
 
             <p>
-              Discover activities that interest you and save
-              your favorites here. Your next meaningful
-              connection could be just around the corner!
+              Discover new opportunities to connect, explore your
+              interests, and save the activities you would like
+              to attend.
             </p>
 
             <Link
@@ -107,19 +108,22 @@ export default async function SavedActivitiesPage() {
                 KEEP CONNECTING
               </span>
 
-              <h2>Looking for more opportunities to connect?</h2>
+              <h2>
+                Looking for more opportunities to connect?
+              </h2>
 
               <p>
-                Discover new activities, explore your interests,
-                and find more opportunities to build meaningful
-                friendships within your community.
+                Discover upcoming community events, explore shared
+                interests, and build meaningful friendships.
+                Your next connection could be just one activity away.
               </p>
 
               <Link
                 href="/activities/events"
                 className={styles.button}
               >
-                Explore Upcoming Events →
+                Explore Upcoming Events
+                <span aria-hidden="true"> →</span>
               </Link>
             </section>
           </>
@@ -128,10 +132,12 @@ export default async function SavedActivitiesPage() {
 
       <footer className={homeStyles.footer}>
         <h3>Connect &amp; Thrive</h3>
+
         <p>
           Building friendships. Creating connections.
           Strengthening communities.
         </p>
+
         <p className={homeStyles.copyright}>
           &copy; 2026 Connect &amp; Thrive. Senior Project.
         </p>

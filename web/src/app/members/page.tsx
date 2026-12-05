@@ -162,7 +162,7 @@ async function MembersContent() {
                             >
                                 {profile.photoUrl ? (
                                     <Image
-                                        src={`/api/members/photo?memberId=${encodeURIComponent(profile.id)}`}
+                                        src={`/api/members/photo?memberId=${encodeURIComponent(profile.id)}&size=224`}
                                         alt={`Portrait of ${profile.displayName}`}
                                         width={110}
                                         height={110}
@@ -184,7 +184,7 @@ async function MembersContent() {
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
-                                            color: "#087b83",
+                                            color: "#16666e",
                                             fontSize: "2rem",
                                             fontWeight: 700,
                                         }}
@@ -257,7 +257,7 @@ async function MembersContent() {
                                         key={interest}
                                         style={{
                                             backgroundColor: "#e6f3f2",
-                                            color: "#087b83",
+                                            color: "#16666e",
                                             padding: "7px 12px",
                                             borderRadius: "20px",
                                             fontSize: "0.8rem",

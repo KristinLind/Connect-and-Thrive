@@ -38,7 +38,7 @@ export async function AuthNavigation() {
     const initial = displayName.charAt(0).toUpperCase();
 
     const photoSrc = profile?.photoUrl
-        ? `/api/members/photo?memberId=${encodeURIComponent(profile.id)}`
+        ? `/api/members/photo?memberId=${encodeURIComponent(profile.id)}&size=64`
         : null;
 
     return (

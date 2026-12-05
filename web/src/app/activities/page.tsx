@@ -92,16 +92,16 @@ export default async function ExploreActivities() {
 
      {isApprovedMember && newestActivity && (
   <div>
-     <p style={{ 
-      textAlign: "center", 
-      color: "var(--teal)", 
-      fontSize: "0.9rem", 
+     <p style={{
+      textAlign: "center",
+      color: "var(--teal)",
+      fontSize: "0.9rem",
       marginTop: "8px",
-      fontWeight: 500 
+      fontWeight: 500
     }}>
       Recently added to our community
     </p>
-    
+
     <NewActivityBanner
       key={newestActivity.id}
       activity={{
@@ -111,7 +111,7 @@ export default async function ExploreActivities() {
         addedAt: newestActivity.createdAt.toISOString(),
       }}
     />
-   
+
   </div>
 )}
 
