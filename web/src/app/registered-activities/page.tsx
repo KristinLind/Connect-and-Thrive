@@ -27,6 +27,7 @@ export default async function RegisteredActivitiesPage() {
             description: true,
             location: true,
             date: true,
+            timeZone: true,
             capacity: true,
             favorites: {
                 where: {
@@ -64,6 +65,7 @@ export default async function RegisteredActivitiesPage() {
                     description: event.description,
                     location: event.location,
                     date: event.date.toISOString(),
+                    timeZone: event.timeZone,
                     capacity: event.capacity,
                     canDelete: false,
                     isSaved: event.favorites.length > 0,

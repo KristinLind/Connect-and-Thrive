@@ -66,7 +66,8 @@
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -84,7 +85,8 @@
 }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
     outline: 2px solid #16818a;
     outline-offset: 1px;
 }
@@ -93,6 +95,32 @@
     color: #697680;
     font-size: 0.85rem;
     margin: 0;
+}
+
+.localTimeZoneButton {
+    align-self: flex-start;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid #126a73;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #126a73;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.localTimeZoneButton:hover {
+    background: #126a73;
+    color: #ffffff;
+}
+
+.localTimeZoneButton:focus-visible {
+    outline: 2px solid #16818a;
+    outline-offset: 2px;
 }
 
 .createButton {
@@ -291,4 +319,107 @@
 .cancelButton:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+}
+
+/* Registered Activities heading navigation */
+.registeredHeadingActions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+/* Activity page heading and navigation */
+
+.sectionLabel {
+    display: block;
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.headingNavigation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.primaryActions,
+.secondaryActions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primaryButton,
+.coralButton,
+.outlineButton {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease;
+}
+
+.primaryButton {
+    background: var(--teal);
+    color: var(--white);
+}
+
+.primaryButton:hover {
+    background: var(--navy);
+}
+
+.coralButton {
+    background: var(--coral);
+    color: var(--navy);
+}
+
+.coralButton:hover {
+    background: var(--gold);
+}
+
+.outlineButton {
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    padding: 10px 20px;
+}
+
+.outlineButton:hover {
+    background: #e6f3f2;
+}
+
+.primaryButton:focus-visible,
+.coralButton:focus-visible,
+.outlineButton:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+    .headingNavigation {
+        gap: 12px;
+    }
+
+    .primaryActions,
+    .secondaryActions {
+        gap: 10px;
+    }
+
+    .primaryButton,
+    .coralButton,
+    .outlineButton {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
 }

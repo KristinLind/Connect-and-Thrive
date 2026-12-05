@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { FavoriteButton } from "@/components/activities/favorite-button";
 import { LocalizedDateTime } from "@/components/shared/localized-date-time";
+import { TimeZoneSelect } from "@/components/shared/time-zone-select";
+import { convertEventDateToUtc } from "@/lib/dates/convert-event-date";
+import { getLocalTimeZone } from "@/lib/dates/format-date";
 import styles from "./event-dashboard.module.css";
 import Link from "next/link";
 
@@ -13,6 +16,7 @@ type ActivityRecord = {
     description: string;
     location: string;
     date: string;
+    timeZone?: string | null;
     canDelete: boolean;
     isSaved: boolean;
     capacity: number | null;
@@ -21,6 +25,18 @@ type ActivityRecord = {
     availableSpots: number | null;
     isFull: boolean;
 };
+
+function subscribe() {
+    return () => {};
+}
+
+function getClientSnapshot() {
+    return true;
+}
+
+function getServerSnapshot() {
+    return false;
+}
 
 export function EventDashboard({
     initialEvents,
@@ -54,6 +70,16 @@ export function EventDashboard({
 
     const [error, setError] = useState("");
     const [pending, setPending] = useState(false);
+    const [selectedEventTimeZone, setEventTimeZone] = useState("");
+
+    const isClient = useSyncExternalStore(
+        subscribe,
+        getClientSnapshot,
+        getServerSnapshot
+    );
+
+    const eventTimeZone =
+        selectedEventTimeZone || (isClient ? getLocalTimeZone() : "");
     const [registrationPending, setRegistrationPending] =
         useState<string | null>(null);
 
@@ -65,16 +91,40 @@ export function EventDashboard({
         const formElement = event.currentTarget;
         const form = new FormData(formElement);
         const capacityValue = String(form.get("capacity") ?? "").trim();
-        const eventDate = new Date(String(form.get("date")));
 
-        if (
-            Number.isNaN(eventDate.getTime()) ||
-            eventDate.getTime() <= Date.now()
-        ) {
+        const selectedTimeZone = String(form.get("timeZone") ?? "");
+
+        const conversion = convertEventDateToUtc(
+            String(form.get("date") ?? ""),
+            selectedTimeZone
+        );
+
+        if (!conversion.success) {
+            setError(conversion.error);
+            setPending(false);
+            return;
+        }
+
+        const eventDate = new Date(conversion.date);
+
+        if (eventDate.getTime() <= Date.now()) {
             setError("Please select an event date and time in the future.");
             setPending(false);
             return;
         }
+
+
+        const payload = {
+            title: form.get("title"),
+            description: form.get("description"),
+            location: form.get("location"),
+            date: eventDate.toISOString(),
+            timeZone: selectedTimeZone,
+            capacity:
+                capacityValue === ""
+                    ? null
+                    : Number(capacityValue),
+        };
 
         try {
             const response = await fetch("/api/activities", {
@@ -82,16 +132,7 @@ export function EventDashboard({
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                    title: form.get("title"),
-                    description: form.get("description"),
-                    location: form.get("location"),
-                    date: eventDate.toISOString(),
-                    capacity:
-                        capacityValue === ""
-                            ? null
-                            : Number(capacityValue),
-                }),
+                body: JSON.stringify(payload),
             });
 
             const result = await response.json().catch(() => null);
@@ -182,6 +223,12 @@ export function EventDashboard({
     return (
         <main className={styles.page}>
             <header className={styles.pageHeader}>
+                <span className={styles.sectionLabel}>
+                    {registeredOnly
+                        ? "YOUR UPCOMING EXPERIENCES"
+                        : "CONNECT WITH YOUR COMMUNITY"}
+                </span>
+
                 <h1>
                     {registeredOnly
                         ? "My Registered Activities"
@@ -194,46 +241,63 @@ export function EventDashboard({
                         : "Discover upcoming activities, make new friends, and bring your community together."}
                 </p>
 
-                {!registeredOnly && (
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "center",
-                            flexWrap: "wrap",
-                            gap: 14,
-                            marginTop: 24,
-                        }}
-                    >
+                <nav
+                    className={styles.headingNavigation}
+                    aria-label="Activity page shortcuts"
+                >
+                    <div className={styles.primaryActions}>
+                        {registeredOnly ? (
+                            <Link
+                                href="/activities/events"
+                                className={styles.primaryButton}
+                            >
+                                Browse Community Events →
+                            </Link>
+                        ) : (
+                            <>
+                                <Link
+                                    href="#create-event"
+                                    className={styles.primaryButton}
+                                >
+                                    + Create an Event
+                                </Link>
+
+                                <Link
+                                    href="/my-groups#create-group"
+                                    className={styles.coralButton}
+                                >
+                                    + Create a Group
+                                </Link>
+                            </>
+                        )}
+                    </div>
+
+                    <div className={styles.secondaryActions}>
                         <Link
-                            href="#create-event"
-                            className={styles.joinButton}
+                            href="/saved-activities"
+                            className={styles.outlineButton}
                         >
-                            + Create an Event
+                            My Saved Activities
                         </Link>
 
+                        {!registeredOnly && (
+                            <Link
+                                href="/registered-activities"
+                                className={styles.outlineButton}
+                            >
+                                My Registered Activities
+                            </Link>
+                        )}
+
                         <Link
-                            href="/my-groups#create-group"
-                            className={styles.joinButton}
-                            style={{
-                                background: "#ff806b",
-                                color: "#20364d",
-                            }}
+                            href="/my-groups#available-groups"
+                            className={styles.outlineButton}
                         >
-                            + Create a Group
+                            Find a Group
                         </Link>
                     </div>
-                )}
-
-                {registeredOnly && (
-                    <Link
-                        href="/activities/events"
-                        className={styles.joinButton}
-                    >
-                        Browse Community Events →
-                    </Link>
-                )}
+                </nav>
             </header>
-
             <section className={styles.eventsSection}>
                 <h2>
                     {registeredOnly
@@ -270,7 +334,7 @@ export function EventDashboard({
                                 </p>
 
                                 <p className={styles.eventMeta}>
-                                    <LocalizedDateTime value={activity.date} />
+                                    <LocalizedDateTime value={activity.date} eventTimeZone={activity.timeZone} />
                                 </p>
 
                                 <div className={styles.capacitySection}>
@@ -477,6 +541,29 @@ export function EventDashboard({
                         </div>
 
                         <div className={styles.field}>
+                            <label htmlFor="event-time-zone">
+                                Event Time Zone
+                            </label>
+
+                            <TimeZoneSelect
+                                value={eventTimeZone}
+                                onChange={setEventTimeZone}
+                            />
+
+                            <p className={styles.helper}>
+                                Select the time zone where the event will take place.
+                            </p>
+
+                            <button
+                                type="button"
+                                className={styles.localTimeZoneButton}
+                                onClick={() => setEventTimeZone(getLocalTimeZone())}
+                            >
+                                Use my local time zone
+                            </button>
+                        </div>
+
+                        <div className={styles.field}>
                             <label htmlFor="event-date">
                                 Date and Time
                             </label>
@@ -485,21 +572,12 @@ export function EventDashboard({
                                 id="event-date"
                                 name="date"
                                 type="datetime-local"
-                                onFocus={(event) => {
-                                    const now = new Date();
-                                    now.setSeconds(0, 0);
-                                    now.setMinutes(now.getMinutes() + 1);
-
-                                    const localDate = new Date(
-                                        now.getTime() -
-                                        now.getTimezoneOffset() * 60000
-                                    );
-
-                                    event.currentTarget.min =
-                                        localDate.toISOString().slice(0, 16);
-                                }}
                                 required
                             />
+
+                            <p className={styles.helper}>
+                                Enter the date and time in the event&apos;s selected time zone.
+                            </p>
                         </div>
 
                         <div className={styles.field}>

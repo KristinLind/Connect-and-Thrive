@@ -11,7 +11,7 @@ const activityImages: Record<string, string> = {
   "boating": "/images/boating.webp",
   "fishing": "/images/fishing.webp",
   "utah-national-parks": "/images/national-parks.webp",
-  "stargazing": "/images/star gazing.webp",
+  "stargazing": "/images/stargazing.webp",
   "hot-air-ballooning": "/images/hot air balloons.webp",
   "rock-climbing": "/images/rock-climbing.webp",
   "dumpling-making": "/images/cooking dumplings.webp",
@@ -39,7 +39,7 @@ const activityImages: Record<string, string> = {
   "football": "/images/football-game.webp",
   "dancing": "/images/dancing on beach.webp",
   "mountain-climbing": "/images/mountain-climbing.webp",
-  "arch-hiking": "/images/Arch hike.webp",
+  "arch-hiking": "/images/arch hike.webp",
   "cross-country-skiing": "/images/cross-country-skiing.webp",
   "service-projects-care-kits": "/images/service-kits.webp",
   "community-cleanup-projects": "/images/community-cleanup.webp",
@@ -104,6 +104,59 @@ export default async function ActivityDetail({
           <p><strong>Participation:</strong> Open to young adults 20–35</p>
         </div>
 
+        <div style={{ marginTop: "48px" }}>
+          <h3 style={{ color: "var(--navy)", marginBottom: "16px" }}>
+            You Might Also Like
+          </h3>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
+            <Link
+              href="/activities/outdoor-adventures"
+              className={styles["related-card"]}
+              style={{
+                display: "block",
+                padding: "16px",
+                background: "var(--cream)",
+                borderRadius: "12px",
+                color: "var(--navy)",
+                fontWeight: 600,
+                textDecoration: "none"
+              }}
+            >
+              Outdoor Adventures
+            </Link>
+            <Link
+              href="/activities/sports-recreation"
+              className={styles["related-card"]}
+              style={{
+                display: "block",
+                padding: "16px",
+                background: "var(--cream)",
+                borderRadius: "12px",
+                color: "var(--navy)",
+                fontWeight: 600,
+                textDecoration: "none"
+              }}
+            >
+              Sports & Recreation
+            </Link>
+            <Link
+              href="/activities/cooking-together"
+              className={styles["related-card"]}
+              style={{
+                display: "block",
+                padding: "16px",
+                background: "var(--cream)",
+                borderRadius: "12px",
+                color: "var(--navy)",
+                fontWeight: 600,
+                textDecoration: "none"
+              }}
+            >
+              Cooking Together
+            </Link>
+          </div>
+        </div>
+
         <div style={{ marginTop: "40px" }}>
           <h3 style={{ color: "var(--navy)" }}>Explore More</h3>
           <Link href="/activities" style={{ color: "var(--coral)", fontWeight: 600 }}>
@@ -111,7 +164,7 @@ export default async function ActivityDetail({
           </Link>
         </div>
       </main>
-            <footer className={styles.footer}>
+      <footer className={styles.footer}>
         <h3>Connect & Thrive</h3>
         <p>
           Building friendships. Creating connections. Strengthening communities.

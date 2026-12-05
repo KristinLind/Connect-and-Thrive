@@ -10,6 +10,8 @@ type NotificationCounts = {
     pendingRequestCount: number;
     unreadMessageCount: number;
     registeredActivityCount: number;
+    savedActivityCount: number;
+    joinedGroupCount: number;
     pendingMemberApprovalCount: number;
     pendingGroupApprovalCount: number;
     unreadGroupReviewCount: number;
@@ -21,6 +23,8 @@ const emptyCounts: NotificationCounts = {
     pendingRequestCount: 0,
     unreadMessageCount: 0,
     registeredActivityCount: 0,
+    savedActivityCount: 0,
+    joinedGroupCount: 0,
     pendingMemberApprovalCount: 0,
     pendingGroupApprovalCount: 0,
     unreadGroupReviewCount: 0,
@@ -121,6 +125,8 @@ export default function NotificationBell() {
         pendingRequestCount,
         unreadMessageCount,
         registeredActivityCount,
+        savedActivityCount,
+        joinedGroupCount,
         pendingMemberApprovalCount,
         pendingGroupApprovalCount,
         unreadGroupReviewCount,
@@ -151,12 +157,12 @@ export default function NotificationBell() {
                     }`}
                 aria-label={
                     hasNotifications
-                        ? `Notifications: ${totalNotificationCount} items requiring attention`
+                        ? `Notifications: ${totalNotificationCount} items`
                         : "Open member notifications"
                 }
                 title={
                     hasNotifications
-                        ? "You have notifications requiring attention"
+                        ? "You have member notifications and activities"
                         : "Notifications"
                 }
             >
@@ -232,8 +238,17 @@ export default function NotificationBell() {
                         ` (${connectionNotificationCount} new)`}
                 </Link>
 
-                <Link href="/saved-activities">
+                <Link
+                    href="/saved-activities"
+                    style={
+                        savedActivityCount > 0
+                            ? activeLinkStyle
+                            : undefined
+                    }
+                >
                     Saved Activities
+                    {savedActivityCount > 0 &&
+                        ` (${savedActivityCount})`}
                 </Link>
 
                 <Link
@@ -249,8 +264,17 @@ export default function NotificationBell() {
                         ` (${unreadGroupReviewCount} new)`}
                 </Link>
 
-                <Link href="/my-groups">
+                <Link
+                    href="/my-groups"
+                    style={
+                        joinedGroupCount > 0
+                            ? activeLinkStyle
+                            : undefined
+                    }
+                >
                     My Groups
+                    {joinedGroupCount > 0 &&
+                        ` (${joinedGroupCount})`}
                 </Link>
 
                 <Link href="/my-groups#create-group">

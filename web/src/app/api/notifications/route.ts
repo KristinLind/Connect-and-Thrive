@@ -1,3 +1,4 @@
+
 import { getApprovedApiAccess } from "@/lib/auth/api-access";
 import { prisma } from "@/lib/prisma";
 import { connection } from "next/server";
@@ -24,6 +25,8 @@ export async function GET() {
             pendingRequestCount,
             unreadMessageCount,
             registeredActivityCount,
+            savedActivityCount,
+            joinedGroupCount,
             pendingMemberApprovalCount,
             pendingGroupApprovalCount,
             unreadGroupReviewCount,
@@ -74,6 +77,23 @@ export async function GET() {
                 },
             }),
 
+            prisma.favorite.count({
+                where: {
+                    userId: authUserId,
+                },
+            }),
+
+            prisma.group.count({
+                where: {
+                    status: "APPROVED",
+                    memberships: {
+                        some: {
+                            authUserId: authUserId,
+                        },
+                    },
+                },
+            }),
+
             isAdmin
                 ? prisma.userAccess.count({
                     where: {
@@ -111,6 +131,8 @@ export async function GET() {
                 pendingRequestCount,
                 unreadMessageCount,
                 registeredActivityCount,
+                savedActivityCount,
+                joinedGroupCount,
                 pendingMemberApprovalCount,
                 pendingGroupApprovalCount,
                 unreadGroupReviewCount,
@@ -118,6 +140,8 @@ export async function GET() {
                     pendingRequestCount +
                     unreadMessageCount +
                     registeredActivityCount +
+                    savedActivityCount +
+                    joinedGroupCount +
                     pendingMemberApprovalCount +
                     pendingGroupApprovalCount +
                     unreadGroupReviewCount,

@@ -89,6 +89,7 @@ export default async function SavedActivitiesPage() {
                       <strong>Date and Time:</strong>{" "}
                       <LocalizedDateTime
                         value={favorite.activity.date.toISOString()}
+                        eventTimeZone={favorite.activity.timeZone}
                       />
                     </p>
                   </div>
