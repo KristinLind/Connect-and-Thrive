@@ -1,80 +1,28 @@
-.header {
-    width: 100%;
-    min-height: 84px;
-    padding: 18px 6%;
-    background: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    border-bottom: 10px solid var(--coral);
-        box-shadow: 0 3px 0 #171717, inset 0 -3px 0 #171717;
-}
-
-.logo {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--teal);
-    white-space: nowrap;
-}
-
-.logo span {
-    color: var(--coral);
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-.nav a {
-    color: var(--navy);
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
-.nav a:hover {
-    color: var(--teal);
-}
-
-.navButton {
-    background: var(--coral);
-    color: var(--navy);
-    padding: 11px 23px;
-    border-radius: 30px;
-}
-
-.navButton:hover {
-    background: var(--gold);
-}
-
 .footer {
-    background: var(--navy);
-    color: white;
-    text-align: center;
-    padding: 28px 20px 18px;
-    border-top: 10px solid var(--coral);
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 28px 20px 18px;
+  border-top: 10px solid var(--coral);
+  border-bottom: none;
+  box-shadow: inset 0 3px 0 #171717;
 }
 
 .footer h3 {
-    font-size: 1.45rem;
-    margin-bottom: 6px;
-    color: white;
-    font-family: var(--font-heading);
+  font-size: 1.45rem;
+  margin-bottom: 6px;
+  color: white;
 }
 
 .footer p {
-    color: #d9e0e7;
-    font-size: 0.9rem;
-    margin: 6px 0;
+  color: #d9e0e7;
+  font-size: 0.9rem;
+  margin: 6px 0;
 }
 
 .copyright {
-    font-size: 0.8rem;
-    opacity: 0.8;
+  margin-top: 12px !important;
+  font-size: 0.78rem !important;
 }
 
 @media (max-width: 760px) {
@@ -138,4 +86,16 @@
     .membersGrid {
         grid-template-columns: 1fr;
     }
+}
+
+/* Reserve space while member profiles stream in. */
+.membersLoading {
+    min-height: 500px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px;
+    margin: 15px auto 0;
+    color: #475569;
+    text-align: center;
 }

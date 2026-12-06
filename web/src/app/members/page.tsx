@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import homeStyles from "../page.module.css";
 import styles from "./page.module.css";
-import { getRequestSession } from "@/lib/auth/server";
+import { getRequestSession, getRequestMemberAccess } from "@/lib/auth/server";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 
@@ -24,11 +23,7 @@ async function MembersContent() {
     }
 
     // Check whether the member has been approved
-    const access = await prisma.userAccess.findUnique({
-        where: {
-            authUserId: session.user.id,
-        },
-    });
+    const access = await getRequestMemberAccess(session.user.id);
 
     if (!access || access.status !== "APPROVED") {
         if (access?.status === "BLOCKED") {
@@ -38,29 +33,6 @@ async function MembersContent() {
         redirect("/pending-approval");
     }
 
-    // Retrieve profiles that members have chosen to share
-    const approvedProfiles = await prisma.memberProfile.findMany({
-        where: {
-            shareProfile: true,
-            userAccess: {
-                status: "APPROVED",
-            },
-        },
-        select: {
-            id: true,
-            displayName: true,
-            location: true,
-            occupation: true,
-            interests: true,
-            storyTitle: true,
-            story: true,
-            shareStory: true,
-            photoUrl: true,
-        },
-        orderBy: {
-            createdAt: "desc",
-        },
-    });
 
     return (
         <div className={styles.membersPage}>
@@ -127,6 +99,63 @@ async function MembersContent() {
                 </div>
 
 
+                <Suspense
+                    fallback={
+                        <p
+                            className={styles.membersLoading}
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Loading member profiles...
+                        </p>
+                    }
+                >
+                    <MemberProfiles />
+                </Suspense>
+
+            </main>
+
+            <footer className={styles.footer}>
+                <h3>Connect & Thrive</h3>
+                <p>
+                    Building friendships. Creating connections.
+                    Strengthening communities.
+                </p>
+                <p className={styles.copyright}>
+                    © 2026 Connect & Thrive. Senior Project.
+                </p>
+            </footer>
+        </div >
+    );
+}
+
+async function MemberProfiles() {
+    // Retrieve profiles that members have chosen to share
+    const approvedProfiles = await prisma.memberProfile.findMany({
+        where: {
+            shareProfile: true,
+            userAccess: {
+                status: "APPROVED",
+            },
+        },
+        select: {
+            id: true,
+            displayName: true,
+            location: true,
+            occupation: true,
+            interests: true,
+            storyTitle: true,
+            story: true,
+            shareStory: true,
+            photoUrl: true,
+        },
+        orderBy: {
+            createdAt: "desc",
+        },
+    });
+
+
+    return (
                 <section
                     aria-label="Member stories"
                     className={styles.membersGrid}
@@ -273,20 +302,5 @@ async function MembersContent() {
                     ))}
 
                 </section>
-
-            </main>
-
-            <footer className={homeStyles.footer}>
-                <h3>Connect & Thrive</h3>
-                <p>
-                    Building friendships. Creating connections.
-                    Strengthening communities.
-                </p>
-                <p className={homeStyles.copyright}>
-                    © 2026 Connect & Thrive. Senior Project.
-                </p>
-            </footer>
-        </div >
     );
 }
-
