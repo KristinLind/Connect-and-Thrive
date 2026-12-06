@@ -1,17 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { auth } from "@/lib/auth/server";
+import { getRequestSession } from "@/lib/auth/server";
 import { prisma } from "@/lib/prisma";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import NotificationBell from "@/components/auth/notification-bell";
 import styles from "@/components/site-header.module.css";
-import { connection } from "next/server";
 
 export async function AuthNavigation() {
-    // Wait for an actual request before accessing authentication cookies.
-    await connection();
-
-    const { data: session } = await auth.getSession();
+    const { data: session } = await getRequestSession();
 
     if (!session?.user) {
         return (

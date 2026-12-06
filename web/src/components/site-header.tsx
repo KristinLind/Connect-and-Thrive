@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AuthNavigation } from "@/components/auth/auth-navigation";
 import { SiteNavigation } from "@/components/site-navigation";
-import { getRequestSession } from "@/lib/auth/server";
-import { prisma } from "@/lib/prisma";
+import { getRequestSession, getRequestMemberAccess } from "@/lib/auth/server";
 import styles from "./site-header.module.css";
 
 async function ApprovedNavigation() {
@@ -12,14 +11,7 @@ async function ApprovedNavigation() {
     let showMembers = false;
 
     if (session?.user) {
-        const access = await prisma.userAccess.findUnique({
-            where: {
-                authUserId: session.user.id,
-            },
-            select: {
-                status: true,
-            },
-        });
+        const access = await getRequestMemberAccess(session.user.id);
 
         showMembers = access?.status === "APPROVED";
     }
